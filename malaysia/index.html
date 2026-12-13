@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>How old is your youngest child? | WOOP</title>
+<meta name="theme-color" content="#5A0A56">
+<link rel="icon" type="image/svg+xml" href="assets/WOOP_Mark_White_on-gradient.svg">
+<link rel="preload" href="fonts/montserrat-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/opensans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* WOOP Brand Style Guide (Oct 2026): Montserrat headlines, Open Sans body, brand colours only. */
+  @font-face{font-family:"Montserrat";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/montserrat-600-latin.woff2) format("woff2")}
+  @font-face{font-family:"Open Sans";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/opensans-400-latin.woff2) format("woff2")}
+  :root{
+    color-scheme:light;
+    --dark-purple:#481540; --dark-purple-2:#5A0A56; --pink:#DA1F72; --cream:#FFF3EB;
+    --yellow:#FCCC2A; --black:#000; --white:#fff; --logo-grey:#303135;
+    --gradient:linear-gradient(90deg,#5A0A56,#DA1F72);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--white);color:var(--black);font-family:"Open Sans",system-ui,sans-serif;font-size:16px;line-height:24px}
+  h1,.label,.btn,.chip{font-family:"Montserrat",system-ui,sans-serif;font-weight:600}
+  .wrap{max-width:640px;width:100%;margin:0 auto;padding:0 16px}
+  main.wrap{flex:1 0 auto}
+
+  /* Hero: brand gradient at 100%, white text and the White logo only.
+     Logo clear space = height of the "O" (about 23% of the logo's width), kept on all sides. */
+  .hero{background:var(--gradient);color:var(--white);text-align:center;padding:28px 16px 22px;border-radius:0 0 24px 24px}
+  .logo{display:block;width:140px;height:auto;margin:0 auto 28px}
+  .chip{display:inline-block;background:var(--yellow);color:var(--black);font-size:12px;line-height:16px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 14px;border-radius:999px;margin:0 0 10px}
+  h1{margin:0 auto;max-width:15em;font-size:22px;line-height:28px}
+
+  .btn{display:inline-block;border:0;border-radius:999px;padding:12px 28px;font-size:14px;line-height:20px;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;color:var(--white);background:var(--gradient)}
+  .btn:hover{background:linear-gradient(90deg,#481540,#B32F98)}
+  .textbtn{background:none;border:0;padding:12px 8px;font:inherit;font-size:14px;color:var(--dark-purple);text-decoration:underline;cursor:pointer}
+  .textbtn:hover{color:var(--pink)}
+
+  /* Stage cards: cream, 24px radius, no shadow */
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:16px 0 12px}
+  .card{display:flex;flex-direction:column;justify-content:center;gap:0;min-height:56px;padding:8px 14px;background:var(--cream);border:2px solid transparent;border-radius:24px;color:var(--black);text-decoration:none;-webkit-tap-highlight-color:transparent}
+  .card:hover,.card:focus-visible{border-color:var(--pink);outline:none}
+  .card.is-selected{background:var(--gradient);color:var(--white);border-color:transparent}
+  .card .label{font-size:15px;line-height:20px}
+  .card .hint{font-size:13px;line-height:18px}
+  .card.wide{grid-column:1 / -1;min-height:48px;text-align:center}
+
+  /* Optional photo frames. Hidden until a photo is set (see README). */
+  .photo{display:none;width:100%;aspect-ratio:4/3;border-radius:16px;margin-bottom:10px;background:var(--white) center/cover no-repeat}
+  .has-photos .photo{display:block}
+  .has-photos .card{justify-content:flex-start;padding:16px;gap:2px}
+  .has-photos .card.wide{justify-content:center}
+  .photo:not([style*="background-image"])::after{content:"Photo";display:flex;height:100%;align-items:center;justify-content:center;font-size:14px;color:var(--dark-purple-2)}
+
+  /* Exit panel */
+  .panel{display:none;background:var(--cream);border-radius:24px;padding:24px 20px;text-align:center;margin:0 0 12px}
+  .panel.is-open,.panel:target{display:block}
+  .panel h2{margin:0 0 8px;font-family:"Montserrat",system-ui,sans-serif;font-weight:600;font-size:20px;line-height:28px}
+  .panel p{margin:0 0 8px}
+
+  /* Footer: compliance badges on white only, one row, same height, equal spacing, this order */
+  footer{background:var(--dark-purple);color:var(--white);margin-top:16px;border-radius:24px 24px 0 0;padding:24px 0 28px;text-align:center;font-size:14px;line-height:20px}
+  .badges{display:flex;flex-wrap:nowrap;justify-content:space-evenly;align-items:center;gap:8px;margin:0 0 16px;padding:12px;background:var(--white);border-radius:20px}
+  .badges img{display:block;height:48px;width:auto;flex:0 0 auto}
+  footer a{color:var(--white);text-decoration:underline}
+
+  /* Test mode bar (shown when a stage URL is still a placeholder, or with ?debug=1 / #debug) */
+  #test{display:none;position:fixed;left:12px;right:12px;bottom:12px;max-width:616px;margin:0 auto;background:var(--dark-purple-2);color:var(--white);border-radius:20px;padding:16px;font-size:14px;line-height:20px;z-index:10}
+  #test.is-open{display:block}
+  #test code{display:block;word-break:break-all;margin:6px 0 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:18px}
+  #test .btn{background:none;border:2px solid var(--white);padding:8px 20px}
+  #test .btn:hover{background:var(--white);color:var(--dark-purple-2)}
+
+  @media (min-width:720px){
+    h1{font-size:32px;line-height:40px}
+    .hero{padding:32px 24px 32px}
+    .logo{width:160px;margin-bottom:32px}
+    .card{min-height:64px;padding:12px 20px}
+    .card .label{font-size:17px;line-height:24px}
+    .badges img{height:56px}
+  }
+  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <!-- LOGO: official WOOP_Logo_White.svg from the Brand Vault, on the brand gradient (approved background).
+       Never redraw, recolour or retype it. Minimum width 140px. -->
+  <img class="logo" src="assets/WOOP_Logo_White.svg" width="140" height="54" alt="WOOP, World of Parenting">
+  <p class="chip">Your chance to win</p>
+  <h1>How old is your youngest child?</h1>
+</header>
+
+<main class="wrap">
+  <div id="chooser">
+    <!--
+      CONFIG (tech team): each card below is one stage.
+      1. Replace the href of each card with that stage's Gleam campaign URL for THIS country (https://gleam.io/<key>/<permalink>).
+      2. Do not change data-stage values. They are the IDs the ad team uses in ?stage=...
+      3. To hide a stage, delete its card (the page keeps working).
+      4. To show photos: set style="background-image:url(img/<id>.webp)" on the card's .photo span.
+    -->
+    <nav class="grid" aria-label="Choose your stage">
+      <a class="card" data-stage="expecting_t1t2" data-label="Expecting, 1st or 2nd trimester" href="https://gleam.io/REPLACE_KEY/REPLACE_PERMALINK">
+        <span class="photo" aria-hidden="true"></span>
+        <span class="label">Expecting</span><span class="hint">1st or 2nd trimester</span>
+      </a>
+      <a class="card" data-stage="expecting_t3" data-label="Expecting, 3rd trimester" href="https://gleam.io/REPLACE_KEY/REPLACE_PERMALINK">
+        <span class="photo" aria-hidden="true"></span>
+        <span class="label">Expecting</span><span class="hint">3rd trimester</span>
+      </a>
+      <a class="card" data-stage="baby_0_3m" data-label="0-3 months" href="https://gleam.io/REPLACE_KEY/REPLACE_PERMALINK">
+        <span class="photo" aria-hidden="true"></span>
+        <span class="label">0-3 months</span>
+      </a>
+      <a class="card" data-stage="baby_3_6m" data-label="3-6 months" href="https://gleam.io/REPLACE_KEY/REPLACE_PERMALINK">
+        <span class="photo" aria-hidden="true"></span>
+        <span class="label">3-6 months</span>
+      </a>
+      <a class="card" data-stage="baby_6_12m" data-label="6-12 months" href="https://gleam.io/REPLACE_KEY/REPLACE_PERMALINK">
+        <span class="photo" aria-hidden="true"></span>
+        <span class="label">6-12 months</span>
+      </a>
+      <a class="card" data-stage="toddler_12_24m" data-label="12-24 months" href="https://gleam.io/REPLACE_KEY/REPLACE_PERMALINK">
+        <span class="photo" aria-hidden="true"></span>
+        <span class="label">12-24 months</span>
+      </a>
+      <a class="card" data-stage="child_2_3y" data-label="2-3 years" href="https://gleam.io/REPLACE_KEY/REPLACE_PERMALINK">
+        <span class="photo" aria-hidden="true"></span>
+        <span class="label">2-3 years</span>
+      </a>
+      <a class="card" data-stage="child_4_5y" data-label="4-5 years" href="https://gleam.io/REPLACE_KEY/REPLACE_PERMALINK">
+        <span class="photo" aria-hidden="true"></span>
+        <span class="label">4-5 years</span>
+      </a>
+      <a class="card" data-stage="child_6_9y" data-label="6-9 years" href="https://gleam.io/REPLACE_KEY/REPLACE_PERMALINK">
+        <span class="photo" aria-hidden="true"></span>
+        <span class="label">6-9 years</span>
+      </a>
+      <a class="card" data-stage="child_10_15y" data-label="10-15 years" href="https://gleam.io/REPLACE_KEY/REPLACE_PERMALINK">
+        <span class="photo" aria-hidden="true"></span>
+        <span class="label">10-15 years</span>
+      </a>
+      <a class="card wide" data-stage="not_a_parent" data-label="Not a parent" href="#exit">
+        <span class="label">Not a parent</span>
+      </a>
+    </nav>
+
+    <section id="exit" class="panel" aria-live="polite">
+      <h2>Thanks for stopping by</h2>
+      <p>These draws are for parents and parents-to-be. We would be glad to see you again if that changes.</p>
+      <button id="exit-back" class="textbtn" type="button">&lsaquo; Back</button>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="badges" aria-label="Compliance">
+      <img src="assets/WOOP_Badge_ISO-27001.png" width="127" height="144" alt="ISO 27001" loading="lazy" decoding="async">
+      <img src="assets/WOOP_Badge_GDPR.png" width="144" height="144" alt="GDPR" loading="lazy" decoding="async">
+      <img src="assets/WOOP_Badge_PDPA.png" width="134" height="144" alt="PDPA" loading="lazy" decoding="async">
+      <img src="assets/WOOP_Badge_DPDP-Act.png" width="148" height="144" alt="DPDP Act" loading="lazy" decoding="async">
+    </div>
+    <a href="https://www.woop.world/privacy-policy/">Privacy Policy</a> &middot;
+    <a href="https://www.woop.world/woop-reward-terms-conditions/">Terms and Conditions</a>
+  </div>
+</footer>
+
+<div id="test" role="status">
+  <strong>Test mode.</strong> <span id="test-why"></span>
+  <code id="test-url"></code>
+  <button id="test-close" class="btn" type="button">Close</button>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---- Settings (tech team) ----
+  var CONFIG = {
+    COUNTRY: 'MY',        // IN, ID, MY or PH. One router page per country.
+    EXIT_STAGE: 'not_a_parent',    // card that does not go to Gleam
+    PLACEHOLDER_TOKEN: 'REPLACE_', // hrefs containing this are treated as "not set yet" -> test mode
+    REDIRECT_DELAY_MS: 120         // lets analytics events send before leaving the page
+  };
+
+  var qs = new URLSearchParams(location.search);
+  var debug = qs.get('debug') === '1' || location.hash === '#debug';
+  var cards = [].slice.call(document.querySelectorAll('a.card[data-stage]'));
+  var byId = {};
+  cards.forEach(function (c) { byId[c.getAttribute('data-stage')] = c; });
+
+  // The card an ad was aiming at (?stage=). It is only RECORDED, never used to skip the chooser:
+  // rewards overlap across life stages, so the mom always picks her own.
+  var adParam = qs.get('stage');
+  var adStage = adParam && adParam !== CONFIG.EXIT_STAGE && byId[adParam] ? adParam : null;
+  function adMatch(stageId) { return adStage ? stageId === adStage : null; }
+
+  function $(id) { return document.getElementById(id); }
+
+  // ---- Analytics: dataLayer always; Meta pixel / gtag if present ----
+  function track(name, data) {
+    data = data || {};
+    data.event = name;
+    data.country = CONFIG.COUNTRY;
+    try { (window.dataLayer = window.dataLayer || []).push(data); } catch (e) {}
+    try { if (window.fbq) window.fbq('trackCustom', name, data); } catch (e) {}
+    try { if (window.gtag) window.gtag('event', name, data); } catch (e) {}
+  }
+
+  // ---- Destination = Gleam URL + every incoming param (utm_*, fbclid, gclid...)
+  //      + woop_stage (her pick) + woop_country + woop_ad_stage (the ad's aim) ----
+  function destination(card) {
+    var base = card.getAttribute('data-base') || card.getAttribute('href');
+    card.setAttribute('data-base', base);
+    var u;
+    try { u = new URL(base, location.href); } catch (e) { return base; }
+    qs.forEach(function (v, k) {
+      if (k !== 'stage' && k !== 'debug' && !u.searchParams.has(k)) u.searchParams.set(k, v);
+    });
+    u.searchParams.set('woop_stage', card.getAttribute('data-stage'));
+    u.searchParams.set('woop_country', CONFIG.COUNTRY);
+    if (adStage) u.searchParams.set('woop_ad_stage', adStage);
+    return u.toString();
+  }
+  function isPlaceholder(url) { return url.indexOf(CONFIG.PLACEHOLDER_TOKEN) > -1; }
+
+  function showTest(url, why) {
+    $('test-why').textContent = why;
+    $('test-url').textContent = url;
+    $('test').classList.add('is-open');
+  }
+  $('test-close').addEventListener('click', function () { $('test').classList.remove('is-open'); });
+
+  function leave(card) {
+    var url = destination(card);
+    if (debug || isPlaceholder(url)) {
+      showTest(url, debug ? 'Debug is on, so nothing is sent. It would go to:' : 'This stage still has a placeholder Gleam URL, so nothing is sent. It would go to:');
+      cards.forEach(function (c) { c.classList.remove('is-selected'); });
+      return;
+    }
+    setTimeout(function () { location.assign(url); }, CONFIG.REDIRECT_DELAY_MS);
+  }
+
+  // ---- Photos: show frames if any card has one set (or in debug) ----
+  if (debug || document.querySelector('.photo[style*="background-image"]')) document.body.classList.add('has-photos');
+
+  track('woop_router_view', { ad_stage: adStage });
+
+  // ---- Card taps ----
+  cards.forEach(function (card) {
+    var id = card.getAttribute('data-stage');
+    if (id !== CONFIG.EXIT_STAGE) card.setAttribute('href', destination(card));
+    card.addEventListener('click', function (e) {
+      var data = { stage_id: id, stage_label: card.getAttribute('data-label'), ad_stage: adStage, ad_match: adMatch(id) };
+      track('woop_router_select', data);
+      if (id === CONFIG.EXIT_STAGE) {
+        e.preventDefault();
+        $('exit').classList.add('is-open');
+        $('exit').scrollIntoView({ block: 'center', behavior: 'smooth' });
+        return;
+      }
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;  // new tab: let the browser do it
+      e.preventDefault();
+      card.classList.add('is-selected');
+      leave(card);
+    });
+  });
+  $('exit-back').addEventListener('click', function () {
+    $('exit').classList.remove('is-open');
+    if (location.hash === '#exit') history.replaceState(null, '', location.pathname + location.search);
+  });
+
+  // Back button from Gleam: clear the selected state
+  window.addEventListener('pageshow', function () {
+    cards.forEach(function (c) { c.classList.remove('is-selected'); });
+  });
+})();
+</script>
+</body>
+</html>

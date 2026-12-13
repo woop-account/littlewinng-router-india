@@ -1,0 +1,12 @@
+stage_id,card_shown,IN_gleam_url,ID_gleam_url,MY_gleam_url,PH_gleam_url
+expecting_t1t2,"Expecting, 1st or 2nd trimester",,,,
+expecting_t3,"Expecting, 3rd trimester",,,,
+baby_0_3m,0-3 months,,,,
+baby_3_6m,3-6 months,,,,
+baby_6_12m,6-12 months,,,,
+toddler_12_24m,12-24 months,,,,
+child_2_3y,2-3 years,,,,
+child_4_5y,4-5 years,,,,
+child_6_9y,6-9 years,,,,
+child_10_15y,10-15 years,,,,
+not_a_parent,Not a parent,no Gleam link (shows a thank-you message),,,
