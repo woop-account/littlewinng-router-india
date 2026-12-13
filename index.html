@@ -98,49 +98,50 @@
   <div id="chooser">
     <!--
       CONFIG (tech team): each card below is one stage.
-      1. Replace the href of each card with that stage's Gleam campaign URL for THIS country (https://gleam.io/<key>/<permalink>).
+      1. Replace the href of each card with that stage's Gleam campaign link (India: masked https://go.woop.world/<key> links).
       2. Do not change data-stage values. They are the IDs the ad team uses in ?stage=...
-      3. To hide a stage, delete its card (the page keeps working).
+      3. To hide a stage, delete its card (the page keeps working). A card with href="#soon" shows the
+         "draws are for pregnancy to 24 months" message instead of leaving the page.
       4. To show photos: set style="background-image:url(img/<id>.webp)" on the card's .photo span.
     -->
     <nav class="grid" aria-label="Choose your stage">
-      <a class="card" data-stage="expecting_t1t2" data-label="Expecting, 1st or 2nd trimester" href="https://gleam.io/REPLACE_KEY/REPLACE_PERMALINK">
+      <a class="card" data-stage="expecting_t1t2" data-label="Expecting, 1st or 2nd trimester" href="https://go.woop.world/pregnant-in-india">
         <span class="photo" aria-hidden="true"></span>
         <span class="label">Expecting</span><span class="hint">1st or 2nd trimester</span>
       </a>
-      <a class="card" data-stage="expecting_t3" data-label="Expecting, 3rd trimester" href="https://gleam.io/REPLACE_KEY/REPLACE_PERMALINK">
+      <a class="card" data-stage="expecting_t3" data-label="Expecting, 3rd trimester" href="https://go.woop.world/expectingMom-in-India-3rd-trimester">
         <span class="photo" aria-hidden="true"></span>
         <span class="label">Expecting</span><span class="hint">3rd trimester</span>
       </a>
-      <a class="card" data-stage="baby_0_3m" data-label="0-3 months" href="https://gleam.io/REPLACE_KEY/REPLACE_PERMALINK">
+      <a class="card" data-stage="baby_0_3m" data-label="0-3 months" href="https://go.woop.world/newborn-in-india">
         <span class="photo" aria-hidden="true"></span>
         <span class="label">0-3 months</span>
       </a>
-      <a class="card" data-stage="baby_3_6m" data-label="3-6 months" href="https://gleam.io/REPLACE_KEY/REPLACE_PERMALINK">
+      <a class="card" data-stage="baby_3_6m" data-label="3-6 months" href="https://go.woop.world/infant-in-india">
         <span class="photo" aria-hidden="true"></span>
         <span class="label">3-6 months</span>
       </a>
-      <a class="card" data-stage="baby_6_12m" data-label="6-12 months" href="https://gleam.io/REPLACE_KEY/REPLACE_PERMALINK">
+      <a class="card" data-stage="baby_6_12m" data-label="6-12 months" href="https://go.woop.world/infant-in-india">
         <span class="photo" aria-hidden="true"></span>
         <span class="label">6-12 months</span>
       </a>
-      <a class="card" data-stage="toddler_12_24m" data-label="12-24 months" href="https://gleam.io/REPLACE_KEY/REPLACE_PERMALINK">
+      <a class="card" data-stage="toddler_12_24m" data-label="12-24 months" href="https://go.woop.world/toddler-in-india">
         <span class="photo" aria-hidden="true"></span>
         <span class="label">12-24 months</span>
       </a>
-      <a class="card" data-stage="child_2_3y" data-label="2-3 years" href="https://gleam.io/REPLACE_KEY/REPLACE_PERMALINK">
+      <a class="card" data-stage="child_2_3y" data-label="2-3 years" href="#soon">
         <span class="photo" aria-hidden="true"></span>
         <span class="label">2-3 years</span>
       </a>
-      <a class="card" data-stage="child_4_5y" data-label="4-5 years" href="https://gleam.io/REPLACE_KEY/REPLACE_PERMALINK">
+      <a class="card" data-stage="child_4_5y" data-label="4-5 years" href="#soon">
         <span class="photo" aria-hidden="true"></span>
         <span class="label">4-5 years</span>
       </a>
-      <a class="card" data-stage="child_6_9y" data-label="6-9 years" href="https://gleam.io/REPLACE_KEY/REPLACE_PERMALINK">
+      <a class="card" data-stage="child_6_9y" data-label="6-9 years" href="#soon">
         <span class="photo" aria-hidden="true"></span>
         <span class="label">6-9 years</span>
       </a>
-      <a class="card" data-stage="child_10_15y" data-label="10-15 years" href="https://gleam.io/REPLACE_KEY/REPLACE_PERMALINK">
+      <a class="card" data-stage="child_10_15y" data-label="10-15 years" href="#soon">
         <span class="photo" aria-hidden="true"></span>
         <span class="label">10-15 years</span>
       </a>
@@ -153,6 +154,14 @@
       <h2>Thanks for stopping by</h2>
       <p>These draws are for parents and parents-to-be. We would be glad to see you again if that changes.</p>
       <button id="exit-back" class="textbtn" type="button">&lsaquo; Back</button>
+    </section>
+
+    <!-- Message shown for the older-age cards (2-3, 4-5, 6-9, 10-15 years) until their Gleam links exist.
+         When a link is ready: set that card's href to the link (replacing #soon) and update this text. -->
+    <section id="soon" class="panel" aria-live="polite">
+      <h2>Thanks for stopping by</h2>
+      <p>These draws are for moms who are expecting or have a baby up to 24 months old. We would be glad to see you again if that changes.</p>
+      <button class="textbtn" type="button" data-close>&lsaquo; Back</button>
     </section>
   </div>
 </main>
@@ -182,7 +191,7 @@
 
   // ---- Settings (tech team) ----
   var CONFIG = {
-    COUNTRY: 'IN',        // IN, ID, MY or PH. One router page per country.
+    COUNTRY: 'IN',        // India-only build: sent to Gleam as woop_country.
     EXIT_STAGE: 'not_a_parent',    // card that does not go to Gleam
     PLACEHOLDER_TOKEN: 'REPLACE_', // hrefs containing this are treated as "not set yet" -> test mode
     REDIRECT_DELAY_MS: 120         // lets analytics events send before leaving the page
@@ -254,14 +263,18 @@
   // ---- Card taps ----
   cards.forEach(function (card) {
     var id = card.getAttribute('data-stage');
-    if (id !== CONFIG.EXIT_STAGE) card.setAttribute('href', destination(card));
+    // A card whose href is "#something" is a message card: it opens that panel and never leaves the page.
+    var panelId = card.getAttribute('href').charAt(0) === '#' ? card.getAttribute('href').slice(1) : null;
+    if (!panelId) card.setAttribute('href', destination(card));
     card.addEventListener('click', function (e) {
       var data = { stage_id: id, stage_label: card.getAttribute('data-label'), ad_stage: adStage, ad_match: adMatch(id) };
       track('woop_router_select', data);
-      if (id === CONFIG.EXIT_STAGE) {
+      if (panelId && $(panelId)) {
         e.preventDefault();
-        $('exit').classList.add('is-open');
-        $('exit').scrollIntoView({ block: 'center', behavior: 'smooth' });
+        [].slice.call(document.querySelectorAll('.panel')).forEach(function (p) { p.classList.remove('is-open'); });
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {}
+        $(panelId).classList.add('is-open');
+        $(panelId).scrollIntoView({ block: 'center', behavior: 'smooth' });
         return;
       }
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;  // new tab: let the browser do it
@@ -270,9 +283,11 @@
       leave(card);
     });
   });
-  $('exit-back').addEventListener('click', function () {
-    $('exit').classList.remove('is-open');
-    if (location.hash === '#exit') history.replaceState(null, '', location.pathname + location.search);
+  [].slice.call(document.querySelectorAll('.panel .textbtn')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      [].slice.call(document.querySelectorAll('.panel')).forEach(function (p) { p.classList.remove('is-open'); });
+      try { if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch (err) {}
+    });
   });
 
   // Back button from Gleam: clear the selected state
