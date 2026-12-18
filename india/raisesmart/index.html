@@ -1,63 +1,51 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>RaiseSmart lucky draw entry</title>
-<meta name="claude:search" content="A mobile-first landing page draft in Hindi with an English switch. A mom picks her language, enters a lucky draw with her name, WhatsApp number and email under a data protection notice, sees her entry confirmed, then is offered all 3 RaiseSmart videos free, with the brain-growth hook and a trust line naming WHO, Harvard and the NHS, as the video itself does. Starts in WOOP's magenta gradient and moves to a deep purple course look.">
+<title>WOOP lucky draw entry</title>
+<meta name="claude:search" content="Reworked RaiseSmart Hindi test landing page, in English and mobile first. A mom enters the WOOP lucky draw with her name, WhatsApp number and email under a data protection notice. Her entry is confirmed and she is asked whether she would like to watch 3 short Hindi videos on her baby's brain development in pregnancy. Yes goes to the test site. No asks why, with an option for 'I would have watched if it was in English', then invites her to register on Little Wins by WOOP for more chances to win.">
 <meta name="theme-color" content="#5A0A56">
 <link rel="icon" type="image/svg+xml" href="../../assets/WOOP_Mark_White_on-gradient.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
 <!-- Meta pixel: the page loads it itself when CONFIG.PIXEL_ID is set (see the script at the end). -->
 <style>
-/* WOOP brand guide: Montserrat headings, Open Sans body, Devanagari font added for Hindi. */
+/* WOOP brand guide: Montserrat headings, Open Sans body. */
 @font-face{font-family:"Montserrat";font-weight:600;font-display:swap;src:url(../../fonts/montserrat-600-latin.woff2) format("woff2")}
 @font-face{font-family:"Open Sans";font-weight:400;font-display:swap;src:url(../../fonts/opensans-400-latin.woff2) format("woff2")}
 :root{color-scheme:light;
 --dp:#481540;--dp2:#5A0A56;--pink:#DA1F72;--cream:#FFF3EB;--yel:#FCCC2A;--grad:linear-gradient(90deg,#5A0A56,#DA1F72);
-/* RaiseSmart look: match these two to the test site before launch */
 --rs1:#5a0a50;--rs2:#8a1a74}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:#fff;color:#000;font:16px/1.6 "Open Sans","Noto Sans Devanagari",system-ui,sans-serif}
-h1,h2,.btn,.chip,label b{font-family:"Montserrat","Noto Sans Devanagari",system-ui,sans-serif;font-weight:600}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:#fff;color:#000;font:16px/1.6 "Open Sans",system-ui,sans-serif}
+h1,h2,.btn,.chip,label b{font-family:"Montserrat",system-ui,sans-serif;font-weight:600}
 .wrap{max-width:560px;width:100%;margin:0 auto;padding:0 16px}
 main{flex:1 0 auto}
-.hero{background:var(--grad);color:#fff;text-align:center;padding:24px 16px 22px;border-radius:0 0 24px 24px;transition:background .3s}
-.logo{display:block;width:140px;height:auto;margin:0 auto 20px}
-.rsmark{display:none;margin:0 auto 18px}
-.rsmark .card{display:inline-block;background:#fff;border-radius:14px;padding:8px 12px;box-shadow:0 2px 10px rgba(0,0,0,.15)}.rsmark img{display:block;width:200px;height:auto}.rsmark .tag{display:block;font:400 11px "Montserrat",sans-serif;opacity:.85;margin-top:8px}
+.hero{background:var(--grad);color:#fff;text-align:center;padding:24px 16px 22px;border-radius:0 0 24px 24px}
+.hero .in{max-width:528px;margin:0 auto}
+.logo{display:block;width:140px;height:auto;margin:0 auto 18px}
 .chip{display:inline-block;background:var(--yel);color:#000;font-size:13px;line-height:18px;padding:5px 14px;border-radius:999px;margin:0 0 10px}
-h1{margin:0 auto;max-width:18em;font-size:22px;line-height:1.35}
+h1{margin:0;font-size:22px;line-height:1.35}
 h2{font-size:19px;line-height:1.4;margin:0 0 8px}
-.sub{margin:8px auto 0;max-width:30em;opacity:.95}
-body.rs .hero{background:linear-gradient(135deg,var(--rs1),var(--rs2))}
-body.rs .logo{display:none}body.rs .rsmark{display:block}
-body.rs .btn.main{background:var(--yel);color:var(--rs1)}
+.sub{margin:8px 0 0;opacity:.95}
 
 .screen{display:none;padding:20px 0 8px}.screen.on{display:block}
-.btn{display:block;width:100%;border:0;border-radius:999px;padding:14px 22px;min-height:52px;font-size:16px;line-height:22px;cursor:pointer;color:#fff;background:var(--grad);text-align:center;text-decoration:none}
-.btn:focus-visible,.lang:focus-visible,input:focus-visible,.link:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px 22px;min-height:52px;font-size:16px;line-height:22px;cursor:pointer;color:#fff;background:#1e8e3e;text-align:center;text-decoration:none;font-weight:600}
+.btn:focus-visible,input:focus-visible,.link:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .btn[disabled]{opacity:.6}
-.ghost{background:none;color:var(--dp);border:2px solid var(--dp)}
+.ghost{background:#fff;color:#202124;border:1px solid #bdc1c6}
 .link{background:none;border:0;padding:10px 4px;font:inherit;font-size:14px;color:var(--dp);text-decoration:underline;cursor:pointer;min-height:44px}
-
-.langs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 12px}
-.lang{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:96px;border:2px solid transparent;border-radius:24px;background:var(--cream);color:#000;font:inherit;cursor:pointer}
-.lang b{font:600 22px "Montserrat","Noto Sans Devanagari",sans-serif}
-.lang:hover{border-color:var(--pink)}
-.note{text-align:center;font-size:14px;color:#4a3a46;margin:0 0 8px}
 
 form{display:grid;gap:14px}
 label{display:grid;gap:4px}
 label b{font-size:15px}
-input[type=text],input[type=email],input[type=tel]{width:100%;font:16px "Open Sans","Noto Sans Devanagari",sans-serif;padding:12px 14px;border:2px solid #e7d3de;border-radius:14px;background:#fff;min-height:50px}
+.hint{font-size:13px;line-height:1.45;color:#4a3a46}
+input[type=text],input[type=email],input[type=tel]{width:100%;font:16px "Open Sans",sans-serif;padding:12px 14px;border:2px solid #e7d3de;border-radius:14px;background:#fff;min-height:50px}
 .tel{display:flex;align-items:stretch;gap:8px}.tel span{display:flex;align-items:center;padding:0 12px;background:var(--cream);border-radius:14px;font-weight:600}
 .tick{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:start;font-size:15px;line-height:1.5;cursor:pointer}
 .tick input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--pink)}
-.err{color:#b00045;font-size:14px;min-height:0}
+.err{color:#b00045;font-size:14px}
 .err:empty{display:none}
 .notice{background:var(--cream);border-radius:18px;padding:14px 16px;font-size:14px;line-height:1.6}
 .notice h2{font-size:16px}
@@ -65,39 +53,41 @@ input[type=text],input[type=email],input[type=tel]{width:100%;font:16px "Open Sa
 .notice .full{display:none}.notice.open .full{display:block}
 .todo{background:var(--yel);padding:0 4px;border-radius:4px}
 
-.card{background:var(--cream);border-radius:24px;padding:20px;text-align:center}
-body.rs .card{background:#f6effa}
-.big{font-size:44px;line-height:1;margin-bottom:6px}
-.fine{font-size:13px;line-height:1.5;color:#4a3a46;text-align:center;margin:8px 4px 0}
+.card{background:var(--cream);border-radius:24px;padding:20px}
+.fine{font-size:13px;line-height:1.5;color:#4a3a46;margin:8px 0 0}
 .stack{display:grid;gap:10px;margin-top:14px}
-.pts{text-align:start;margin:12px 0 0;padding-left:20px}.pts li{margin-bottom:6px}
-.done{display:flex;gap:10px;align-items:flex-start;text-align:start;background:#eaf7ee;border-radius:16px;padding:10px 14px;margin-bottom:14px}.done .tick{font-size:20px;line-height:1.3}.done h2{font-size:14px;line-height:1.4;margin:0}.done p{margin:0;font-size:13px;line-height:1.45}
-.vid{position:relative;display:block;width:100%;border:0;cursor:pointer;text-align:start;color:#fff;background:linear-gradient(135deg,var(--rs1),var(--rs2));border-radius:22px;padding:18px 16px 16px;font:inherit;overflow:hidden}
-.vid:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-.vid .play{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:var(--yel);color:var(--rs1);font-size:22px;margin-bottom:12px;box-shadow:0 0 0 8px rgba(252,204,42,.25)}
-.vid .vt{display:block;font:600 17px/1.35 "Montserrat","Noto Sans Devanagari",sans-serif}
-.vid .vm{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.vid .vm span{background:rgba(255,255,255,.18);border-radius:999px;padding:3px 10px;font-size:13px;line-height:18px}
-.offer-cta{margin-top:12px}
-.offer-cta .btn.main{font-size:17px;min-height:56px}
-.trustbox{margin-top:16px;border:2px solid #eadff0;border-radius:18px;padding:12px 14px}
-.trustbox h2{font-size:13px;line-height:1.4;margin:0 0 8px;color:#4a3a46;font-weight:600}
-.orgs{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
-.orgs li{background:#f6effa;color:var(--rs1);border-radius:10px;padding:6px 10px;font-size:13px;line-height:1.35;font-weight:600}
-.trustbox .by{margin:10px 0 0;font-size:13px;line-height:1.45;color:#4a3a46}
-.mini{margin-top:12px;text-align:start}
-.mini .learn{margin:0}
-@media(min-width:480px){.vid{padding:22px 20px 20px}.vid .vt{font-size:19px}}
-.lead{font-weight:600}.learn{text-align:start;font-weight:700;margin:14px 0 0}
-.pts.trust{list-style:none;padding-left:0}.pts.trust li:before{content:"✓ ";color:var(--dp);font-weight:700}
-textarea{width:100%;font:16px "Open Sans","Noto Sans Devanagari",sans-serif;padding:12px 14px;border:2px solid #e7d3de;border-radius:14px;background:#fff;resize:vertical}textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.done{display:flex;gap:10px;align-items:flex-start;background:#eaf7ee;border-radius:16px;padding:12px 14px;margin-bottom:14px}
+.done .mk{font-size:20px;line-height:1.3;color:#1d7a3a;font-weight:700}
+.done p{margin:0;font-size:14px;line-height:1.45;font-weight:600}
+.ask{background:#f6effa;border-radius:22px;padding:18px 16px}
+.ask p{margin:0 0 10px;font-size:15px;line-height:1.55}
+.ask .q{font-family:"Montserrat",sans-serif;font-weight:600;font-size:17px;line-height:1.4;color:var(--rs1);margin:6px 0 0}
+.tag{display:inline-block;background:var(--rs1);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;line-height:18px;font-weight:600}
+.btn.watch{background:#1e8e3e}
+#whyOpts .ghost{text-align:left;font-family:"Open Sans",sans-serif;font-weight:400}
+.sel{background:#fff;border:1px solid #e6dde3;border-radius:20px;padding:20px 16px;margin-top:4px;box-shadow:0 6px 20px rgba(72,21,64,.10);text-align:center}
+.flag{margin:0 0 4px;font-size:12px;line-height:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pink)}
+.selh{font-size:24px;line-height:1.3;margin:0 0 8px;color:var(--dp)}
+.selp{margin:0 0 14px;font-size:16px;line-height:1.55}
+.vids{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+.th{position:relative;display:block;height:0;padding-bottom:125%;border-radius:12px;overflow:hidden;color:var(--rs2);background:#F7EEF1;border:1px solid #ecdde4}
+.th .ill{position:absolute;left:50%;top:44%;width:46%;transform:translate(-50%,-50%)}
+.th em{position:absolute;top:6px;right:6px;font-style:normal;font-size:11px;line-height:14px;font-weight:600;background:var(--dp);color:#fff;padding:2px 5px;border-radius:4px}
+.th i{position:absolute;left:6px;bottom:6px;display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--dp);color:#fff;padding-left:1px}
+.th small{position:absolute;right:6px;bottom:7px;font-size:11px;line-height:14px;font-weight:600;color:var(--dp)}
+.lang{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;font-size:16px;font-weight:700;color:#000}
+.lang span{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:6px;background:#efe6ec;color:var(--dp);font-weight:700}
+.sel .q{font-family:"Montserrat",sans-serif;font-weight:600;font-size:18px;line-height:1.4;margin:10px 0 0;color:#000}
+#s-offer .done{padding:10px 14px}
+textarea{width:100%;font:16px "Open Sans",sans-serif;padding:12px 14px;border:2px solid #e7d3de;border-radius:14px;background:#fff;resize:vertical}textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.lw{text-align:center}
+.lw .big{font-size:40px;line-height:1;margin-bottom:8px}
+.lw p{margin:0 0 4px}
 
 footer{background:var(--dp);color:#fff;margin-top:20px;border-radius:24px 24px 0 0;padding:20px 0 24px;text-align:center;font-size:14px}
 .badges{display:flex;justify-content:space-evenly;align-items:center;gap:8px;margin:0 0 14px;padding:10px;background:#fff;border-radius:20px}
 .badges img{display:block;height:48px;width:auto}
 footer a{color:#fff}
-.toplang{position:absolute;right:12px;top:10px;background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:999px;padding:8px 14px;min-height:40px;font:600 13px "Montserrat","Noto Sans Devanagari",sans-serif;cursor:pointer}
-.hero{position:relative}
 #dbg{display:none;position:fixed;left:10px;right:10px;bottom:10px;max-width:540px;margin:0 auto;background:var(--dp2);color:#fff;border-radius:18px;padding:12px 14px;font-size:13px;line-height:1.45;z-index:9}
 #dbg.on{display:block}#dbg code{word-break:break-all;font-size:12px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -106,101 +96,92 @@ footer a{color:#fff}
 <body>
 
 <header class="hero">
-<button class="toplang" id="toplang" type="button">English</button>
+<div class="in">
 <img class="logo" src="../../assets/WOOP_Logo_White.svg" width="140" height="54" alt="WOOP, World of Parenting">
-<div class="rsmark"><span class="card"><img src="../../assets/RaiseSmart_Logo.png" width="200" height="52" alt="RaiseSmart by WOOP"></span><small class="tag">Practical Parenting, Backed by Science</small></div>
-<p class="chip" id="chip" data-t="chip_draw"></p>
-<h1 id="h1" data-t="h_lang"></h1>
-<p class="sub" id="sub" data-t="s_lang"></p>
+<p class="chip" id="chip">Your chance to win</p>
+<h1 id="h1">Enter the WOOP lucky draw</h1>
+<p class="sub" id="sub">Just three details and your entry is in.</p>
+</div>
 </header>
 
 <main class="wrap">
 
-<!-- 1. Language -->
-<section class="screen on" id="s-lang" aria-label="Language">
-<div class="langs">
-<button class="lang" type="button" data-lang="hi"><b>हिंदी</b><span>हिंदी में आगे बढ़ें</span></button>
-<button class="lang" type="button" data-lang="en"><b>English</b><span>Continue in English</span></button>
-</div>
-<p class="note">दोनों भाषाओं में आपकी एंट्री बिल्कुल एक जैसी गिनी जाती है।<br>Your entry counts the same in either language.</p>
-</section>
-
-<!-- 2. Entry form -->
-<section class="screen" id="s-form" aria-label="Entry">
+<!-- 1. Lucky draw entry (English) -->
+<section class="screen on" id="s-form" aria-label="Lucky draw entry">
 <form id="form" novalidate>
-<label><b data-t="f_name"></b><input type="text" id="name" name="name" autocomplete="name" maxlength="80" required></label>
-<label><b data-t="f_phone"></b><span class="tel"><span>+91</span><input type="tel" id="phone" name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="14" required></span></label>
-<label><b data-t="f_email"></b><input type="email" id="email" name="email" autocomplete="email" maxlength="120" required></label>
+<label><b>Your name</b><input type="text" id="name" name="name" autocomplete="name" maxlength="80" required></label>
+<label><b>Your WhatsApp number</b><span class="tel"><span>+91</span><input type="tel" id="phone" name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="14" required aria-describedby="phoneHint"></span>
+<span class="hint" id="phoneHint">If you win, we'll contact you on WhatsApp at this number. Please double-check it.</span></label>
+<label><b>Your email</b><input type="email" id="email" name="email" autocomplete="email" maxlength="120" required></label>
 
 <div class="notice" id="notice">
-<h2 data-t="n_title"></h2>
-<p style="margin:0" data-t="n_short"></p>
+<h2>How your details will be used</h2>
+<p style="margin:0">WOOP collects your name, WhatsApp number and email to run the lucky draw and contact you on WhatsApp if you win. You can withdraw your consent at any time.</p>
 <div class="full">
 <ul>
-<li data-t="n_what"></li>
-<li data-t="n_why1"></li>
-<li data-t="n_why2"></li>
-<li data-t="n_share"></li>
-<li data-t="n_keep"></li>
-<li data-t="n_rights"></li>
-<li data-t="n_complain"></li>
-<li data-t="n_who"></li>
+<li><b>What we collect:</b> only your name, WhatsApp number and email.</li>
+<li><b>Purpose 1:</b> your lucky draw entry, and contacting you on WhatsApp if you win.</li>
+<li><b>Purpose 2, only if you choose to watch on the next page:</b> 3 short RaiseSmart videos free, understanding how you watch them, and one short WhatsApp message and one short survey.</li>
+<li id="nShare"></li>
+<li id="nKeep"></li>
+<li id="nRights"></li>
+<li><b>Complaints:</b> contact us first. If you are not satisfied, you can complain to the Data Protection Board of India.</li>
+<li id="nWho"></li>
 </ul>
 </div>
-<button class="link" type="button" id="more" data-t="n_more"></button>
+<button class="link" type="button" id="more">Read the full notice</button>
 </div>
 
-<label class="tick"><input type="checkbox" id="adult"><span data-t="c_adult"></span></label>
-<label class="tick"><input type="checkbox" id="consent"><span data-t="c_draw"></span></label>
+<label class="tick"><input type="checkbox" id="adult"><span>I am 18 years or older.</span></label>
+<label class="tick"><input type="checkbox" id="consent"><span>I agree that WOOP may use my details for the lucky draw as described above.</span></label>
 <p class="err" id="err" role="alert"></p>
-<button class="btn" type="submit" id="submit" data-t="b_submit"></button>
+<button class="btn" type="submit" id="submit">Submit my entry</button>
 </form>
 </section>
 
-<!-- 3. Entry confirmed + all 3 videos free, one screen, built phone first -->
-<section class="screen" id="s-offer" aria-label="Entry confirmed and three free videos">
-<div class="done" role="status"><div class="tick" aria-hidden="true">✓</div><div><h2 data-t="d_title"></h2><p id="dBody" data-t="d_body"></p></div></div>
-<button class="vid" type="button" id="vid"><span class="play" aria-hidden="true">▶</span><span class="vt" data-t="o_title"></span><span class="vm"><span data-t="o_m1"></span><span data-t="o_m2"></span><span data-t="o_m3"></span></span></button>
-<div class="stack offer-cta">
-<button class="btn main" type="button" id="yes" data-t="b_yes"></button>
-<p class="fine" id="goWrap" hidden><span data-t="g_body"></span> <a id="goLink" href="#" data-t="b_open"></a></p>
-<p class="fine" data-t="o_body"></p>
-</div>
-<div class="trustbox">
-<h2 data-t="t_head"></h2>
-<ul class="orgs"><li data-t="t_who"></li><li data-t="t_harvard"></li><li data-t="t_nhs"></li></ul>
-<p class="by" data-t="t_by"></p>
-</div>
-<div class="card mini">
-<p class="learn" data-t="o_learn"></p>
-<ul class="pts"><li data-t="o_l1"></li><li data-t="o_l2"></li><li data-t="o_l3"></li></ul>
+<!-- 2. Entry registered + would she like to watch the Hindi videos -->
+<section class="screen" id="s-offer" aria-label="Entry registered">
+<div class="done" role="status"><span class="mk" aria-hidden="true">✓</span><p>Your lucky draw entry is registered.</p></div>
+<div class="sel">
+<p class="flag">Selected for you</p>
+<h2 class="selh">You've also been selected!</h2>
+<p class="selp">You get to watch <b>3 short videos on your baby's brain development in pregnancy</b>.</p>
+<div class="vids" aria-hidden="true"><span class="th"><em>हिंदी</em><svg class="ill" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="12" r="6" fill="#8a1a74" opacity=".7"/><path d="M17 44V26c0-5 3-8 7-8s7 3 7 8c4 1 7 5 7 9 0 5-4 9-9 9z" fill="#8a1a74" opacity=".7"/></svg><i><svg viewBox="0 0 10 10" width="9" height="9"><path d="M2 1l7 4-7 4z" fill="#fff"/></svg></i><small>Video 1</small></span><span class="th"><em>हिंदी</em><svg class="ill" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 10c-3-3-9-2-10 3-4 0-6 4-5 7-3 2-3 7 0 9-1 4 2 8 6 8 1 3 5 4 9 2 4 2 8 1 9-2 4 0 7-4 6-8 3-2 3-7 0-9 1-3-1-7-5-7-1-5-7-6-10-3z" fill="#8a1a74" opacity=".7"/><path d="M24 11v26" stroke="#F7EEF1" stroke-width="2"/></svg><i><svg viewBox="0 0 10 10" width="9" height="9"><path d="M2 1l7 4-7 4z" fill="#fff"/></svg></i><small>Video 2</small></span><span class="th"><em>हिंदी</em><svg class="ill" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40S8 30 8 19c0-5 4-9 9-9 3 0 6 2 7 4 1-2 4-4 7-4 5 0 9 4 9 9 0 11-16 21-16 21z" fill="#8a1a74" opacity=".7"/></svg><i><svg viewBox="0 0 10 10" width="9" height="9"><path d="M2 1l7 4-7 4z" fill="#fff"/></svg></i><small>Video 3</small></span></div>
+<p class="lang"><span aria-hidden="true">अ</span>These videos are in Hindi</p>
+<p class="q">Would you like to watch these videos in Hindi?</p>
 </div>
 <div class="stack">
-<p class="fine" data-t="o_p3"></p>
-<p class="fine" data-t="o_fine"></p>
-<button class="btn ghost" type="button" id="no" data-t="b_no"></button>
+<button class="btn watch" type="button" id="yes">Yes, show me the videos</button>
+<p class="fine" id="goWrap" hidden>The videos didn't open? <a id="goLink" href="#">Tap here</a></p>
+<button class="btn ghost" type="button" id="no">No, thanks</button>
+<p class="fine">Your answer has no effect on your lucky draw entry.</p>
 </div>
 </section>
 
-<!-- 6. Not now: one quick question -->
-<section class="screen" id="s-why" aria-label="Why not now">
+<!-- 3. Why not (no skip) -->
+<section class="screen" id="s-why" aria-label="Why not">
 <div class="stack" id="whyOpts">
-<button class="btn ghost" type="button" data-why="not_interested" data-t="w_1"></button>
-<button class="btn ghost" type="button" data-why="too_early" data-t="w_2"></button>
-<button class="btn ghost" type="button" data-why="no_time" data-t="w_3"></button>
-<button class="btn ghost" type="button" data-why="have_content" data-t="w_4"></button>
-<button class="btn ghost" type="button" id="whyOther" data-t="w_5"></button>
-<div id="otherBox" hidden><label for="otherText" class="fine" data-t="w_other_lbl"></label><textarea id="otherText" rows="3" maxlength="300"></textarea><button class="btn" type="button" id="otherSend" data-t="b_send"></button></div>
-<button class="link" type="button" data-why="skipped" data-t="w_skip"></button>
+<button class="btn ghost" type="button" data-why="english">I would have watched if it was in English</button>
+<button class="btn ghost" type="button" data-why="not_interested">I'm not interested in learning about this</button>
+<button class="btn ghost" type="button" data-why="too_early">It feels too early in my pregnancy</button>
+<button class="btn ghost" type="button" data-why="no_time">I don't have the time right now</button>
+<button class="btn ghost" type="button" data-why="have_content">I already get good content elsewhere</button>
+<button class="btn ghost" type="button" id="whyOther">Something else</button>
+<div id="otherBox" hidden><label for="otherText" class="fine">Tell us your reason</label><textarea id="otherText" rows="3" maxlength="300"></textarea><button class="btn" type="button" id="otherSend" style="margin-top:10px">Send</button></div>
 </div>
 </section>
 
-<!-- 7. Thank you, with WOOP's WhatsApp channel -->
-<section class="screen" id="s-bye" aria-label="Thank you">
-<div class="card"><h2 data-t="x_title"></h2><p data-t="x_body"></p></div>
-<div class="card"><h2 data-t="wa_title"></h2><p data-t="wa_body"></p></div>
-<div class="stack"><a class="btn" id="waLink" href="#" target="_blank" rel="noopener" data-t="b_wa"></a>
-<button class="link" type="button" id="changed" data-t="b_changed"></button></div>
+<!-- 4. More chances to win: Little Wins by WOOP -->
+<section class="screen" id="s-lw" aria-label="More chances to win">
+<div class="card lw">
+<div class="big" aria-hidden="true">🎁</div>
+<h2>Want more chances to win?</h2>
+<p>Register on Little Wins by WOOP. Every simple action you complete there adds to your chances in the lucky draw.</p>
+</div>
+<div class="stack">
+<a class="btn" id="lwLink" href="#">Register on Little Wins</a>
+<button class="link" type="button" id="changed">Changed your mind? Watch the Hindi videos</button>
+</div>
 </section>
 
 </main>
@@ -213,7 +194,7 @@ footer a{color:#fff}
 <img src="../../assets/WOOP_Badge_PDPA.png" alt="PDPA">
 <img src="../../assets/WOOP_Badge_DPDP-Act.png" alt="DPDP Act">
 </div>
-<a href="https://www.woop.world/privacy-policy/" target="_blank" rel="noopener" data-t="l_priv"></a> · <a href="https://www.woop.world/woop-reward-terms-conditions/" target="_blank" rel="noopener" data-t="l_terms"></a>
+<a href="https://www.woop.world/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a> · <a href="https://www.woop.world/woop-reward-terms-conditions/" target="_blank" rel="noopener">Terms and conditions</a>
 </div>
 </footer>
 
@@ -225,18 +206,15 @@ footer a{color:#fff}
 const CONFIG={
   ENDPOINT:'https://script.google.com/macros/s/AKfycbx50q65MKHBgse68Bf4agOMl4EX3la-3plcpLnGhZne8bcPD57mgQUXJpArJ_D0Evb1/exec',                 // Apps Script web app URL (ends in /exec). Empty = draft mode: nothing is saved.
   PIXEL_ID:'1876027822552363',                 // Meta pixel ID. Empty = no pixel.
-  ENGLISH_URL:'https://go.woop.world/pregnant-in-india',
+  LITTLE_WINS_URL:'https://gleam.io/Xvsxp/woops-little-wins-for-pregnant',  // WOOP's India Little Wins journey for pregnant moms on Gleam
   TEST_URL:'https://raisesmart-prototype.vercel.app/study/?id=RS-TEST-{group}&mid={mid}&src={src}',  // Asit to confirm the mom ID parameter name
   GROUPS:['A299','A499','A699','F299','F499','F699'],
-  SRC:'p1',                    // phase 1. Phase 2 links from Gleam use src=gleam_t3
-  NOTICE_VERSION:'rs-in-v0.1-draft',
-  PRIVACY_EMAIL:'dpo.divik@woop.world',            // e.g. the WOOP privacy inbox; shows a yellow gap until set
-  RETENTION_HI:'टेस्ट खत्म होने के बाद अधिकतम एक साल तक, फिर आपकी जानकारी मिटा दी जाएगी।',             // how long data is kept, in Hindi (draft, for WOOP's privacy contact to confirm)
-  RETENTION_EN:'up to one year after the test ends, then your details are deleted.',         // the same, in English
-  WA_CHANNEL:'',               // link to WOOP's WhatsApp channel, shown to moms who say "Not now". Vikas adds it. Empty = yellow gap.
-  ENTITY:'',                   // WOOP's legal entity name for India
-  SHARED_WITH_HI:'',           // leave empty if no one else receives the data
-  SHARED_WITH_EN:'',
+  SRC:'p1',
+  NOTICE_VERSION:'rs-in-v0.2-en-draft',
+  PRIVACY_EMAIL:'dpo.divik@woop.world',
+  RETENTION:'up to one year',
+  ENTITY:'Engauge India Private Limited', // WOOP's legal entity name for India.
+  SHARED_WITH:'',              // leave empty if no one else receives the data
   REDIRECT_DELAY_MS:300,
   TIMEOUT_MS:4000
 };
@@ -249,127 +227,28 @@ const gap=s=>`<span class="todo">${s}</span>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rid=n=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';const r=crypto.getRandomValues(new Uint8Array(n));for(const x of r)s+=a[x%a.length];return s};
 const sid=rid(10);
-let mid='', group='', lang='hi', ui='hi', phoneShown='';
+let mid='', group='', momNo='';
+const lang='en';
 
-const email=CONFIG.PRIVACY_EMAIL?esc(CONFIG.PRIVACY_EMAIL):null;
-const T={hi:{
-chip_draw:'जीतने का मौका · Your chance to win',
-h_lang:'आप किस भाषा में आगे बढ़ना चाहेंगी?',
-s_lang:'Which language would you like to continue in?',
-h_form:'लकी ड्रॉ में अपनी एंट्री पूरी करें',
-s_form:'बस तीन जानकारियाँ, और आपकी एंट्री हो जाएगी।',
-f_name:'आपका नाम',f_phone:'WhatsApp नंबर',f_email:'ईमेल',
-n_title:'आपकी जानकारी कैसे इस्तेमाल होगी',
-n_short:'WOOP आपका नाम, WhatsApp नंबर और ईमेल लकी ड्रॉ चलाने और जीतने पर आपसे संपर्क करने के लिए लेता है। आप कभी भी अपनी सहमति वापस ले सकती हैं।',
-n_more:'पूरी सूचना पढ़ें',n_less:'सूचना छोटी करें',
-n_what:'<b>हम क्या लेते हैं:</b> सिर्फ़ आपका नाम, WhatsApp नंबर और ईमेल।',
-n_why1:'<b>किसलिए (1):</b> लकी ड्रॉ में आपकी एंट्री, और जीतने पर WhatsApp पर आपसे संपर्क।',
-n_why2:'<b>किसलिए (2), सिर्फ़ अगर आप अगले पेज पर वीडियो देखना चुनें:</b> RaiseSmart कोर्स के तीनों वीडियो मुफ़्त, आप वीडियो कैसे देखती हैं यह समझना, और WhatsApp पर एक छोटा संदेश और एक छोटा सर्वे।',
-n_share:'<b>किसके साथ:</b> '+(CONFIG.SHARED_WITH_HI?esc(CONFIG.SHARED_WITH_HI):'हम आपकी जानकारी किसी और को नहीं बेचते या देते।'),
-n_keep:'<b>कितने समय तक:</b> '+(CONFIG.RETENTION_HI?esc(CONFIG.RETENTION_HI):gap('अवधि तय होना बाकी')),
-n_rights:'<b>आपके अधिकार:</b> आप अपनी जानकारी देख सकती हैं, सुधरवा सकती हैं या मिटवा सकती हैं, और कभी भी सहमति वापस ले सकती हैं। इसके लिए WhatsApp पर STOP लिखें या '+(email||gap('प्राइवेसी ईमेल जोड़ना बाकी'))+' पर लिखें। सहमति वापस लेना उतना ही आसान है जितना देना।',
-n_complain:'<b>शिकायत:</b> पहले हमसे संपर्क करें। अगर आप संतुष्ट न हों, तो आप भारत के डेटा प्रोटेक्शन बोर्ड में शिकायत कर सकती हैं।',
-n_who:'<b>कौन ज़िम्मेदार है:</b> '+(CONFIG.ENTITY?esc(CONFIG.ENTITY):gap('WOOP की कंपनी का नाम जोड़ना बाकी'))+'। यह सूचना हिंदी और अंग्रेज़ी में उपलब्ध है।',
-c_adult:'मेरी उम्र 18 साल या उससे ज़्यादा है।',
-c_draw:'मैं सहमत हूँ कि WOOP ऊपर बताए अनुसार मेरी जानकारी लकी ड्रॉ के लिए इस्तेमाल करे।',
-b_submit:'एंट्री जमा करें',
-e_name:'कृपया अपना नाम लिखें।',e_phone:'कृपया 10 अंकों का सही WhatsApp नंबर लिखें।',e_email:'कृपया सही ईमेल लिखें।',e_adult:'आगे बढ़ने के लिए उम्र की पुष्टि करें।',e_consent:'लकी ड्रॉ में हिस्सा लेने के लिए सहमति ज़रूरी है।',e_net:'कनेक्शन धीमा है, कृपया दोबारा कोशिश करें।',
-d_title:'बधाई हो, आपकी लकी ड्रॉ एंट्री पूरी हो गई है।',
-d_body:'अगर आप जीतती हैं, तो हम आपके WhatsApp नंबर {phone} पर आपसे संपर्क करेंगे।',
-chip_gift:'आपके लिए तोहफ़ा: तीनों वीडियो मुफ़्त',
-h_offer:'प्रेग्नेंसी में आपके बच्चे का दिमाग़ हर मिनट 2.5 लाख तक नई कोशिकाएँ बनाता है।',
-s_offer:'रिश्तेदार कुछ कहते हैं, इंटरनेट कुछ और। तीन छोटे वीडियो में जानें कि असल में क्या मायने रखता है।',
-o_title:'तीन छोटे वीडियो: बच्चे का दिमाग़ बहुत पहले से बनना शुरू हो जाता है',
-o_m1:'3 वीडियो',o_m2:'हिंदी में',o_m3:'मुफ़्त',
-o_body:'कोई पेमेंट नहीं, कोई ऐप डाउनलोड नहीं। बस दबाएँ और अपने फ़ोन पर देखें।',
-t_head:'इन संस्थाओं के मार्गदर्शन पर आधारित',
-t_who:'WHO (विश्व स्वास्थ्य संगठन)',t_harvard:'Harvard Center on the Developing Child',t_nhs:'NHS (इंग्लैंड की सरकारी स्वास्थ्य सेवा)',
-t_by:'WOOP की ओर से, जिस पर 1.5 करोड़ माँएँ भरोसा करती हैं।',
-o_learn:'इन वीडियो में आप जानेंगी:',
-o_l1:'हर तिमाही में बच्चे का दिमाग़ कैसे बनता है',
-o_l2:'आपका खाना, नींद, सुकून और देखभाल बच्चे तक कैसे पहुँचते हैं',
-o_l3:'इसी हफ़्ते घर पर आज़माने के लिए 3 आसान बातें',
-o_p3:'वीडियो देखने या न देखने से आपकी लकी ड्रॉ एंट्री पर कोई असर नहीं पड़ता।',
-b_yes:'▶ मुफ़्त वीडियो अभी देखें',
-o_fine:'वीडियो देखने पर हम आपको कोर्स पर ले जाएँगे, यह समझेंगे कि वीडियो कैसे देखे गए, और WhatsApp पर एक छोटा संदेश और एक छोटा सर्वे भेजेंगे। आप कभी भी STOP लिखकर मना कर सकती हैं।',
-b_no:'अभी नहीं',
-b_opening:'कोर्स खुल रहा है…',g_body:'कोर्स अपने आप नहीं खुला?',b_open:'यहाँ दबाएँ',
-h_bye:'धन्यवाद!',s_bye:'',
-h_why:'एक छोटा सा सवाल: अभी क्यों नहीं?',s_why:'आपके जवाब से हम माँओं के लिए और बेहतर चीज़ें बना पाएँगे।',
-w_1:'इस बारे में सीखने में रुचि नहीं है',w_2:'प्रेग्नेंसी में अभी यह सब सोचना जल्दी लगता है',w_3:'अभी मेरे पास समय नहीं है',w_4:'मुझे पहले से कहीं और अच्छी जानकारी मिलती है',w_5:'कोई और वजह',w_skip:'छोड़ें',w_other_lbl:'अपनी वजह यहाँ लिखें (चाहें तो)',b_send:'भेजें',
-x_title:'कोई बात नहीं।',x_body:'आपकी लकी ड्रॉ एंट्री पक्की है। आपको शुभकामनाएँ!',
-wa_title:'WhatsApp पर WOOP से जुड़ी रहें',wa_body:'WOOP के अगले लकी ड्रॉ और उपहारों के बारे में सबसे पहले जानें।',b_wa:'WhatsApp पर WOOP से जुड़ें',
-b_changed:'मन बदल गया? मुफ़्त वीडियो देखें',
-l_priv:'प्राइवेसी पॉलिसी',l_terms:'नियम और शर्तें',
-top:'English'
-},en:{
-chip_draw:'जीतने का मौका · Your chance to win',
-h_lang:'आप किस भाषा में आगे बढ़ना चाहेंगी?',
-s_lang:'Which language would you like to continue in?',
-h_form:'Complete your lucky draw entry',
-s_form:'Just three details and your entry is in.',
-f_name:'Your name',f_phone:'WhatsApp number',f_email:'Email',
-n_title:'How your details will be used',
-n_short:'WOOP collects your name, WhatsApp number and email to run the lucky draw and contact you if you win. You can withdraw your consent at any time.',
-n_more:'Read the full notice',n_less:'Show less',
-n_what:'<b>What we collect:</b> only your name, WhatsApp number and email.',
-n_why1:'<b>Purpose 1:</b> your lucky draw entry, and contacting you on WhatsApp if you win.',
-n_why2:'<b>Purpose 2, only if you choose to watch on the next page:</b> all 3 RaiseSmart videos free, understanding how you watch the videos, and one short WhatsApp message and one short survey.',
-n_share:'<b>Who we share it with:</b> '+(CONFIG.SHARED_WITH_EN?esc(CONFIG.SHARED_WITH_EN):'we do not sell or give your details to anyone else.'),
-n_keep:'<b>How long we keep it:</b> '+(CONFIG.RETENTION_EN?esc(CONFIG.RETENTION_EN):gap('retention period to be set')),
-n_rights:'<b>Your rights:</b> you can see, correct or erase your details, and withdraw consent at any time. Reply STOP on WhatsApp or write to '+(email||gap('privacy email to be added'))+'. Withdrawing is as easy as giving consent.',
-n_complain:'<b>Complaints:</b> contact us first. If you are not satisfied, you can complain to the Data Protection Board of India.',
-n_who:'<b>Who is responsible:</b> '+(CONFIG.ENTITY?esc(CONFIG.ENTITY):gap('WOOP company name to be added'))+'. This notice is available in Hindi and English.',
-c_adult:'I am 18 years or older.',
-c_draw:'I agree that WOOP may use my details for the lucky draw as described above.',
-b_submit:'Submit my entry',
-e_name:'Please enter your name.',e_phone:'Please enter a valid 10-digit WhatsApp number.',e_email:'Please enter a valid email.',e_adult:'Please confirm your age to continue.',e_consent:'Consent is needed to enter the lucky draw.',e_net:'The connection is slow, please try again.',
-d_title:'Congratulations, your lucky draw entry is complete.',
-d_body:'If you win, we will contact you on WhatsApp at {phone}.',
-chip_gift:'A gift for you: all 3 videos free',
-h_offer:'In pregnancy, your baby\'s brain makes up to 250,000 new cells every minute.',
-s_offer:'Relatives say one thing, the internet another. Find out in three short videos what really matters.',
-o_title:'Three short videos: The brain starts building early',
-o_m1:'3 videos',o_m2:'In Hindi',o_m3:'Free',
-o_body:'No payment, no app to download. Just tap and watch on your phone.',
-t_head:'Built on guidance from',
-t_who:'WHO (World Health Organization)',t_harvard:'Harvard Center on the Developing Child',t_nhs:'NHS (England\'s National Health Service)',
-t_by:'By WOOP, trusted by 15 million mothers.',
-o_learn:'In these videos you will learn:',
-o_l1:'How your baby\'s brain is built, trimester by trimester',
-o_l2:'How your food, sleep, calm and care all reach your baby',
-o_l3:'3 simple things to try at home this week',
-o_p3:'Watching or not has no effect on your lucky draw entry.',
-b_yes:'▶ Watch the free videos now',
-o_fine:'When you tap to watch, we will take you to the course, learn how the videos are watched, and send one short WhatsApp message and one short survey. Reply STOP any time to opt out.',
-b_no:'Not now',
-b_opening:'Opening your course…',g_body:'Course didn\'t open?',b_open:'Tap here',
-h_bye:'Thank you!',s_bye:'',
-h_why:'One quick question: why not now?',s_why:'Your answer helps us make better things for moms.',
-w_1:'I\'m not interested in learning about this',w_2:'It feels too early in my pregnancy to think about this',w_3:'I don\'t have the time right now',w_4:'I already get good content elsewhere',w_5:'Something else',w_skip:'Skip',w_other_lbl:'Tell us your reason (optional)',b_send:'Send',
-x_title:'No problem.',x_body:'Your lucky draw entry is confirmed. Good luck!',
-wa_title:'Stay in touch with WOOP on WhatsApp',wa_body:'Hear about WOOP\'s next lucky draws and gifts first.',b_wa:'Join WOOP on WhatsApp',
-b_changed:'Changed your mind? Watch the free videos',
-l_priv:'Privacy policy',l_terms:'Terms and conditions',
-top:'हिंदी'
-}};
+/* notice lines that depend on CONFIG */
+const email=CONFIG.PRIVACY_EMAIL?esc(CONFIG.PRIVACY_EMAIL):gap('privacy email to be added');
+$('nShare').innerHTML='<b>Who we share it with:</b> '+(CONFIG.SHARED_WITH?esc(CONFIG.SHARED_WITH):'we do not sell or give your details to anyone else.');
+$('nKeep').innerHTML='<b>How long we keep it:</b> '+(CONFIG.RETENTION?esc(CONFIG.RETENTION):gap('retention period to be set'));
+$('nRights').innerHTML='<b>Your rights:</b> you can see, correct or erase your details, and withdraw consent at any time. Just reply on WhatsApp to tell us, or write to '+email+'. Withdrawing is as easy as giving consent.';
+$('nWho').innerHTML='<b>Who is responsible:</b> '+(CONFIG.ENTITY?esc(CONFIG.ENTITY):gap('WOOP company name to be added'))+'.';
 
-let screen='lang',opening=false;
-const HEAD={lang:['chip_draw','h_lang','s_lang'],form:['chip_draw','h_form','s_form'],offer:['chip_gift','h_offer','s_offer'],bye:['chip_draw','h_bye','s_bye'],why:['chip_draw','h_why','s_why']};
-function paint(){
-  const t=T[ui];document.documentElement.lang=ui;
-  for(const el of document.querySelectorAll('[data-t]'))el.innerHTML=t[el.dataset.t]||'';
-  const h=HEAD[screen];$('chip').innerHTML=t[h[0]];$('h1').innerHTML=t[h[1]];$('sub').innerHTML=t[h[2]];$('sub').hidden=!t[h[2]];
-  $('more').innerHTML=$('notice').classList.contains('open')?t.n_less:t.n_more;
-  $('toplang').textContent=t.top;$('toplang').hidden=screen==='lang';
-  $('dBody').innerHTML=t.d_body.replace('{phone}',esc(phoneShown));
-  if(opening)$('yes').innerHTML=t.b_opening;
-}
+const HEAD={
+  form:['Your chance to win','Enter the WOOP lucky draw','Just three details and your entry is in.'],
+  offer:['You\'re in the draw','Thank you for entering',''],
+  why:['One quick question','Could you tell us why?','Your answer helps us make better things for moms.'],
+  lw:['Your entry is registered','One more way to win','']
+};
 function show(name){
-  screen=name;for(const s of document.querySelectorAll('.screen'))s.classList.toggle('on',s.id==='s-'+name);
-  document.body.classList.toggle('rs',name==='offer');
-  paint();window.scrollTo(0,0);track('screen_'+name);
+  for(const s of document.querySelectorAll('.screen'))s.classList.toggle('on',s.id==='s-'+name);
+  const h=HEAD[name];$('chip').textContent=h[0];$('h1').textContent=h[1];$('sub').textContent=h[2];$('sub').hidden=!h[2];
+  window.scrollTo(0,0);track('screen_'+name);
 }
+$('more').addEventListener('click',()=>{const o=$('notice').classList.toggle('open');$('more').textContent=o?'Show less':'Read the full notice'});
 
 /* tracking: dataLayer, Meta pixel, gtag and the sheet */
 const params={};for(const [k,v] of qs)if(k!=='debug')params[k]=v.slice(0,200);
@@ -394,60 +273,56 @@ function leave(url){
 }
 function withParams(base,add){const u=new URL(base);for(const k in params)u.searchParams.set(k,params[k]);for(const k in add)u.searchParams.set(k,add[k]);return u.toString()}
 
-/* 1. language */
-for(const b of document.querySelectorAll('.lang'))b.addEventListener('click',()=>{
-  lang=b.dataset.lang;track('lang_'+lang);
-  if(lang==='en'){leave(withParams(CONFIG.ENGLISH_URL,{woop_lang:'en'}));return}
-  ui='hi';show('form');
-});
-$('toplang').addEventListener('click',()=>{ui=ui==='hi'?'en':'hi';paint()});
-$('more').addEventListener('click',()=>{$('notice').classList.toggle('open');paint()});
-
-/* 2. form */
+/* 1. entry form */
 let started=false;
 $('form').addEventListener('input',()=>{if(!started){started=true;track('form_start')}});
 $('form').addEventListener('submit',async e=>{
-  e.preventDefault();const t=T[ui];
+  e.preventDefault();
   const name=$('name').value.trim();
   let phone=$('phone').value.replace(/\D/g,'');if(phone.length===12&&phone.startsWith('91'))phone=phone.slice(2);if(phone.length===11&&phone.startsWith('0'))phone=phone.slice(1);
   const mail=$('email').value.trim();
-  const err=!name?t.e_name:!/^[6-9]\d{9}$/.test(phone)?t.e_phone:!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)?t.e_email:!$('adult').checked?t.e_adult:!$('consent').checked?t.e_consent:'';
+  const err=!name?'Please enter your name.':!/^[6-9]\d{9}$/.test(phone)?'Please enter a valid 10-digit WhatsApp number.':!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)?'Please enter a valid email.':!$('adult').checked?'Please confirm your age to continue.':!$('consent').checked?'Consent is needed to enter the lucky draw.':'';
   $('err').textContent=err;if(err)return;
   $('submit').disabled=true;
-  mid='RS-IN-'+rid(8);phoneShown='+91 '+phone.slice(0,5)+' '+phone.slice(5);
+  mid='RS-IN-'+rid(8);
   const entry={type:'entry',sid,mid,name,phone:'+91'+phone,email:mail,lang,adult:true,consent_draw:true,consent_time:new Date().toISOString(),notice_version:CONFIG.NOTICE_VERSION,params,ua:navigator.userAgent.slice(0,200),test:params.test==='1'||DEBUG};
-  const r=await post(entry);
+  let r=await post(entry);
   if(CONFIG.ENDPOINT&&!(r&&r.ok)){
-    const r2=await post(entry);   // one retry
-    if(!(r2&&r2.ok)){$('err').textContent=t.e_net;$('submit').disabled=false;return}
+    r=await post(entry);   // one retry
+    if(!(r&&r.ok)){$('err').textContent='The connection is slow, please try again.';$('submit').disabled=false;return}
   }
+  momNo=(r&&r.mom_no)||'';
   if(window.fbq)fbq('track','Lead');
   track('entry_saved');show('offer');track('offer_view');
 });
 
-/* 3 to 6 */
+/* 2. yes: test site */
 async function yes(){
-  $('yes').disabled=true;$('vid').disabled=true;
+  $('yes').disabled=true;
   const r=await post({type:'assign',sid,mid});
   group=(r&&CONFIG.GROUPS.includes(r.group))?r.group:CONFIG.GROUPS[crypto.getRandomValues(new Uint8Array(1))[0]%CONFIG.GROUPS.length];
   const url=CONFIG.TEST_URL.replace('{group}',group).replace('{mid}',encodeURIComponent(mid)).replace('{src}',CONFIG.SRC);
   track('offer_yes',{assigned_by:r&&r.group?'sheet':'page'});
-  $('goLink').href=url;opening=true;paint();setTimeout(()=>{$('goWrap').hidden=false},2500);leave(url);
+  $('yes').textContent='Opening the videos…';$('goLink').href=url;setTimeout(()=>{$('goWrap').hidden=false},2500);leave(url);
 }
-$('yes').addEventListener('click',yes);$('vid').addEventListener('click',()=>{if(!$('yes').disabled)yes()});
+$('yes').addEventListener('click',yes);
+
+/* 3. no: why not, then Little Wins */
 $('no').addEventListener('click',()=>{track('offer_no');show('why')});
-for(const b of document.querySelectorAll('[data-why]'))b.addEventListener('click',()=>{track('no_reason_'+b.dataset.why);show('bye')});
+for(const b of document.querySelectorAll('[data-why]'))b.addEventListener('click',()=>{track('no_reason_'+b.dataset.why);show('lw')});
 $('whyOther').addEventListener('click',()=>{$('otherBox').hidden=false;$('otherText').focus()});
-$('otherSend').addEventListener('click',()=>{track('no_reason_other',{reason:$('otherText').value.trim().slice(0,300)});show('bye')});
-$('waLink').addEventListener('click',e=>{track('wa_channel');if(!CONFIG.WA_CHANNEL){e.preventDefault();const d=$('dbg');d.innerHTML='Draft: WOOP WhatsApp channel link still to be added';d.classList.add('on')}});
-if(CONFIG.WA_CHANNEL)$('waLink').href=CONFIG.WA_CHANNEL;
-$('changed').addEventListener('click',()=>{track('offer_reconsider');opening=false;$('yes').disabled=false;$('vid').disabled=false;$('goWrap').hidden=true;$('otherBox').hidden=true;show('offer')});
+$('otherSend').addEventListener('click',()=>{track('no_reason_other',{reason:$('otherText').value.trim().slice(0,300)});show('lw')});
+
+/* 4. Little Wins */
+$('lwLink').href=withParams(CONFIG.LITTLE_WINS_URL,{utm_source:'raisesmart_test',utm_medium:'landing_page',utm_campaign:'rs_hindi_test_p1'});
+$('lwLink').addEventListener('click',e=>{track('little_wins');e.preventDefault();leave($('lwLink').href)});
+$('changed').addEventListener('click',()=>{track('offer_reconsider');$('yes').disabled=false;$('yes').textContent='Yes, show me the videos';$('goWrap').hidden=true;$('otherBox').hidden=true;show('offer')});
 
 /* Meta pixel */
 if(CONFIG.PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',CONFIG.PIXEL_ID);fbq('track','PageView')}
 
 if(DEBUG&&!CONFIG.ENDPOINT){const d=$('dbg');d.textContent='Draft mode: no sheet connected yet, so nothing is saved and no one is redirected.';d.classList.add('on');setTimeout(()=>d.classList.remove('on'),5000)}
-paint();track('screen_lang');
+track('screen_form');
 }
 </script>
 </body>
