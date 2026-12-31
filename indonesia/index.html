@@ -258,7 +258,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var u;
     try { u = new URL(base, location.href); } catch (e) { return base; }
     qs.forEach(function (v, k) {
-      if (k !== 'stage' && k !== 'debug' && !u.searchParams.has(k)) u.searchParams.set(k, v);
+      if (k === 'stage' || k === 'debug') return;
+      // The ad's own cf1-cf5 (campaign, ad set, ad names) replace the card's default values.
+      if (/^cf[1-5]$/.test(k) ? v !== '' : !u.searchParams.has(k)) u.searchParams.set(k, v);
     });
     u.searchParams.set('woop_stage', card.getAttribute('data-stage'));
     u.searchParams.set('woop_country', CONFIG.COUNTRY);
